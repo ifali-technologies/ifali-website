@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+/* Always start at the top on refresh: stop the browser restoring the old scroll spot or #section */
+(function(){
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  var top = function(){ var h = document.documentElement, s = h.style.scrollBehavior; h.style.scrollBehavior = "auto"; window.scrollTo(0, 0); h.style.scrollBehavior = s; };
+  window.addEventListener("DOMContentLoaded", top);
+  window.addEventListener("load", top);
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IFALI Technologies | Software, AI &amp; Digital Solutions from Ghana</title>
@@ -220,6 +231,7 @@
           <h2>Let's build <span class="grad">something great.</span></h2>
           <p>Tell us what you need: a website, an app, automation or something new. We'll reply by email with questions, ideas and a clear next step.</p>
           <ul class="contact-points">
+            <li><b>Email</b> <a class="text-link" href="mailto:ifali.technologies@gmail.com">ifali.technologies@gmail.com</a></li>
             <li><b>Based in</b> Kumasi, Ghana</li>
             <li><b>Working with</b> clients in Ghana &amp; abroad</li>
             <li><b>Replies</b> usually within 24 hours</li>
@@ -263,7 +275,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a href="#top" class="logo"><span class="mark"><img src="assets/ifali-banner.webp" alt=""></span><span class="word">IFALI<small>Technologies</small></span></a>
-    <p class="mono">Building solutions. Empowering businesses.</p>
+    <p class="mono">Building solutions. Empowering businesses. · <a href="mailto:ifali.technologies@gmail.com">ifali.technologies@gmail.com</a></p>
     <p class="mono">© <span id="yr">2026</span> IFALI Technologies · Kumasi, Ghana</p>
   </div>
 </footer>

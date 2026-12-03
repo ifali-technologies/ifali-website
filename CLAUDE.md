@@ -38,11 +38,12 @@ The official IFALI Technologies website, built with plain HTML, CSS and JavaScri
 | `assets/` | Logo/banner and images |
 | `docs/brand.md` | Brand identity guide |
 
-Contact form: Formspree (`https://formspree.io/f/xaeqjqay`). Replace it with a dedicated IFALI form once the company email exists.
+Company email: ifali.technologies@gmail.com. Contact form: Formspree (`https://formspree.io/f/xaeqjqay`, currently delivering to the founder's inbox). Create a new Formspree form under the company email and swap the ID.
 
 ## Status / next steps
-- [ ] Create the GitHub organisation `ifali-technologies` (founder only, from their own account)
-- [ ] Push this folder as the `ifali-website` repository
-- [ ] Deploy on Netlify (free), then buy the domain (e.g. ifali.tech or ifalitech.com)
-- [ ] Set up a professional email on the domain and update the contact details
+- [x] Create the GitHub organisation `ifali-technologies`
+- [x] Push this folder as the `ifali-website` repository
+- [x] Deploy on Netlify: https://ifali-technologies.netlify.app (site id 0af7249b-5f96-405e-9a13-37c95802334c; login protection on drafts only)
+- [x] Company Gmail: ifali.technologies@gmail.com
+- [ ] Buy the domain (e.g. ifali.tech or ifalitech.com) and move email to it (hello@…)
 - [ ] Add real case studies as client projects are delivered
