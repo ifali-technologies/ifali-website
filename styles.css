@@ -66,9 +66,6 @@ svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 /* hero */
 .hero{padding:160px 0 40px;text-align:center}
 .hero-in{display:flex;flex-direction:column;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);padding:.5rem 1rem;border:1px solid rgba(34,211,238,.3);border-radius:999px;background:rgba(34,211,238,.06)}
-.pulse{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.6)}70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
 h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;line-height:1.06}
 h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:800;margin:1.6rem 0 1.4rem}
 .lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--steel);max-width:44rem}
@@ -77,9 +74,38 @@ h1{font-size:clamp(2.6rem,6.4vw,5.4rem);font-weight:800;margin:1.6rem 0 1.4rem}
 .hero-tags li{font-size:.8rem;color:var(--steel);padding:.35rem .8rem;border-radius:999px;border:1px solid var(--line)}
 .banner{margin-top:72px;position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line-2);box-shadow:0 50px 120px -40px rgba(31,107,255,.6),0 0 0 1px rgba(34,211,238,.08)}
 .banner img{width:100%;height:auto}
-.banner figcaption{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:rgba(232,241,255,.75);letter-spacing:.4em}
+/* status strip along the banner's bottom edge */
+.banner-strip{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4%;text-transform:uppercase;letter-spacing:.16em;color:rgba(232,241,255,.75);background:linear-gradient(180deg,rgba(3,7,18,0),rgba(3,7,18,.82) 45%);border-top:1px solid rgba(34,211,238,.14)}
+.bs-loc{display:flex;align-items:center;gap:.6rem}
+.bs-loc i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:live 2.2s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.bs-mid{letter-spacing:.4em;color:rgba(232,241,255,.55)}
+.bs-cta{display:flex;align-items:center;gap:.5rem;color:var(--cyan);transition:color .25s,gap .25s var(--ease)}
+.bs-cta svg{width:14px;height:14px}
+.bs-cta:hover{color:var(--ice);gap:.8rem}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 7s ease-in-out infinite}
 @keyframes sheen{60%,100%{transform:translateX(100%)}}
+/* ambient motion: drifting grid + light streaks, kept off the logo */
+.banner-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.banner-fx::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.10) 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(ellipse 62% 58% at 50% 52%,transparent 30%,#000 62%,rgba(0,0,0,.25) 100%);mask:radial-gradient(ellipse 62% 58% at 50% 52%,transparent 30%,#000 62%,rgba(0,0,0,.25) 100%);animation:gridDrift 22s linear infinite}
+@keyframes gridDrift{to{background-position:44px 44px}}
+.banner-fx span{position:absolute;left:0;width:26%;height:1px;background:linear-gradient(90deg,transparent,rgba(34,211,238,.85),transparent);box-shadow:0 0 14px 1px rgba(34,211,238,.5);opacity:0;transform:translateX(-120%);animation:streak 11s ease-in-out infinite}
+.banner-fx .bf-a{top:15%}
+.banner-fx .bf-b{top:31%;animation-duration:14s;animation-delay:4s;width:18%}
+.banner-fx .bf-c{top:84%;animation-duration:17s;animation-delay:8s;animation-direction:reverse}
+@keyframes streak{0%{opacity:0;transform:translateX(-120%)}15%{opacity:.9}85%{opacity:.9}100%{opacity:0;transform:translateX(480%)}}
+/* division tags overlaid on the banner corners */
+.banner-tags{list-style:none;position:absolute;inset:0;pointer-events:none;z-index:1}
+.banner-tags li{position:absolute;display:flex;align-items:center;gap:.55rem;padding:.5rem .85rem;border-radius:999px;border:1px solid rgba(34,211,238,.32);background:rgba(3,7,18,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 0 24px -6px rgba(34,211,238,.45);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;opacity:0;animation:tagIn .8s var(--ease) forwards}
+.banner-tags i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex:none}
+.banner-tags b{font-weight:600;color:var(--ice)}
+.banner-tags span{color:var(--steel)}
+.banner-tags span::before{content:"/";margin-right:.55rem;color:rgba(34,211,238,.55)}
+.banner-tags .bt-tl{top:7%;left:4%;animation-delay:.3s}
+.banner-tags .bt-tr{top:7%;right:4%;animation-delay:.45s}
+.banner-tags .bt-bl{bottom:17%;left:4%;animation-delay:.6s}
+.banner-tags .bt-br{bottom:17%;right:4%;animation-delay:.75s}
+@keyframes tagIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* sections */
 section{padding:120px 0 0}
@@ -186,6 +212,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
   .services{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(2,1fr)}
   .step::after{display:none}
+  .banner-tags{font-size:.64rem}
+  .bs-mid{display:none}
 }
 @media (max-width:860px){
   .wrap{padding:0 16px}
@@ -198,7 +226,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
   .burger{display:block}
   .hero{padding:120px 0 20px}
   .banner{margin-top:48px;border-radius:18px}
-  .banner figcaption{display:none}
+  .banner-fx{bottom:auto;aspect-ratio:1407/791}
+  .banner-fx::before{background-size:28px 28px}
+  .banner-strip{position:static;padding:12px 16px;background:rgba(3,7,18,.85);font-size:.66rem;letter-spacing:.1em}
+  .banner-tags{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:rgba(3,7,18,.85);border-top:1px solid var(--line)}
+  .banner-tags li{position:static;justify-content:center;box-shadow:none;padding:.5rem .6rem;letter-spacing:.08em}
   section{padding-top:84px}
   .products,.work{grid-template-columns:1fr}
   .case.big{grid-column:auto;display:flex;padding:16px 16px 24px}
@@ -211,8 +243,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 
 @media (max-width:560px){
   .services,.steps{grid-template-columns:1fr}
   .word{font-size:1.1rem}
+  .banner-tags li{flex-direction:column;gap:2px;border-radius:14px}
+  .banner-tags i,.banner-tags span::before{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .banner-tags li{opacity:1}
 }
